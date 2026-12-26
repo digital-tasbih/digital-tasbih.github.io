@@ -689,7 +689,7 @@ document.addEventListener('keydown',e=>{if(view()!=='names'||e.target.tagName===
 
 /* দোয়া */
 let cat=0;
-const loadD=()=>fetch('dua.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{DU=j;duas();draw();if(spo)spec();if(view()==='shikhi')shikhi();if(wantD){goDua(wantD);wantD=null}}).catch(()=>{$('duas').innerHTML='<p>দোয়া লোড হয়নি। <button class="btn" id="dagain">আবার চেষ্টা করুন</button></p>';$('dagain').onclick=loadD});
+const loadD=()=>fetch('dua-0cd047b4.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{DU=j;duas();draw();if(spo)spec();if(view()==='shikhi')shikhi();if(wantD){goDua(wantD);wantD=null}}).catch(()=>{$('duas').innerHTML='<p>দোয়া লোড হয়নি। <button class="btn" id="dagain">আবার চেষ্টা করুন</button></p>';$('dagain').onclick=loadD});
 let wantD=null;const goDua=id=>{if(!DU.length){wantD=id;return}cat=0;$('duaq').value='';duas();setTimeout(()=>$('d-'+id)?.scrollIntoView({block:'start'}),60)};
 const dcard=d=>`<article class="card" ${idp?`id="d-${d[0]}"`:""}><div><h3>${d[2]}</h3><p>${d[5]}</p><p class="ref">${d[6]}${d[7]>1?`, ${bn(d[7])} বার`:''}</p><p class="acts"><button class="btn" data-cnt="${d[0]}">তাসবিহতে গুনুন</button> <button class="btn ${S.fav[d[0]]?'on':''}" aria-pressed="${!!S.fav[d[0]]}" data-fav="${d[0]}">${S.fav[d[0]]?'পছন্দে আছে':'পছন্দে রাখুন'}</button></p></div><div><p class="ar ${isQ(d[3])?'q':''}" lang="ar">${A(d[3])}</p><p class="pr">${d[4]}</p></div></article>`;
 let idp=true;
@@ -704,8 +704,8 @@ $('duas').onclick=dclick;
 
 /* সূরা */
 let SU=null,want=null,openS=null;const VF={};
-const loadS=()=>fetch('index-sura.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SU=j;suras();if(want){read(want);want=null}}).catch(()=>{$('suras').innerHTML='<p>সূরা লোড হয়নি। <button class="btn" id="again">আবার চেষ্টা করুন</button></p>';$('again').onclick=loadS});
-const verses=f=>VF[f]=VF[f]||fetch(`quran-${f}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete VF[f];throw e});
+const loadS=()=>fetch('index-sura-931da528.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SU=j;suras();if(want){read(want);want=null}}).catch(()=>{$('suras').innerHTML='<p>সূরা লোড হয়নি। <button class="btn" id="again">আবার চেষ্টা করুন</button></p>';$('again').onclick=loadS});
+const verses=f=>VF[f]=VF[f]||fetch(`quran-${f}-f55af596.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete VF[f];throw e});
 const num=s=>/^\d/.test(s.id),scard=s=>`<button class="pick su" data-id="${s.id}">${num(s)?`<i>${bn(s.n)}</i>`:''}<span><b>${s.bn}</b><span class="mean">${s.me}</span><small>${bn(s.c)} আয়াত, ${s.ty}</small></span><span class="ar sm" lang="ar">${A(s.ar)}</span></button>`;
 function suras(){if(!SU)return;const q=nplain(en($('suraq').value.trim())),L=SU.filter(s=>!q||nplain(s.bn+' '+s.me).includes(q)||(num(s)&&String(s.n)===q)),o=L.filter(num),x=L.filter(s=>!num(s));
  const l=S.lr&&SU.find(s=>s.id===S.lr);$('last').hidden=!l;if(l){$('last').textContent='শেষ পড়েছেন: '+l.bn;$('last').dataset.id=l.id}
@@ -761,7 +761,7 @@ $('amals').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const[
 
 /* শিখি: আরবি পড়া, ঈমান, পাঁচ স্তম্ভ, জীবন, ভুলের করণীয় */
 const GR=[['arbi','আরবি পড়া শিখি','২৯ অক্ষর, হরকত, টান ও তাজবিদের সহজ নিয়ম, সঙ্গে ছোটদের খেলা','ا ب'],['iman','ঈমান ও কালেমা','কালেমাগুলোর অর্থ, ব্যবহার ও আমল','১'],['stombho','ইসলামের পাঁচ স্তম্ভ','ওযু, নামাজ, যাকাত, রোযা ও হজ ধাপে ধাপে','৫'],['masala','হানাফি মাসআলা','পবিত্রতা, নামাজ, যাকাত, রোযা, হজ, কুরবানি, বিয়ে, লেনদেন ও মিরাস, মূল কিতাবের সূত্রে','মাসআলা'],['jibon','জন্ম থেকে মৃত্যু','সন্তান আসার আগে থেকে আখেরাত পর্যন্ত, জীবনের প্রতিটি ধাপে করণীয়','জীবন'],['vul','ভুল হয়ে গেলে করণীয়','নামাজ, রোযা, শপথ, মানুষের হক ও তওবা','তওবা']];
-const loadL=()=>fetch('learn.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{LN=j;if(view()==='shikhi')shikhi()}).catch(()=>{if(view()==='shikhi'){$('shb').innerHTML='<p>পাঠ লোড হয়নি। <button class="btn" id="lagain">আবার চেষ্টা করুন</button></p>';$('lagain').onclick=loadL}});
+const loadL=()=>fetch('learn-4779f2b1.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{LN=j;if(view()==='shikhi')shikhi()}).catch(()=>{if(view()==='shikhi'){$('shb').innerHTML='<p>পাঠ লোড হয়নি। <button class="btn" id="lagain">আবার চেষ্টা করুন</button></p>';$('lagain').onclick=loadL}});
 let hi=0,lq='';const sub2=()=>location.hash.slice(1).split('/').slice(1),les=i=>!!(S.les||{})[i];
 const rfs=r=>r?`<small class="rf">${r}</small>`:'';
 const SEC={'m-shuru':'শুরু','m-pani':'পবিত্রতা','m-shorto':'নামাজ','m-nisab':'যাকাত ও ফিতরা','m-rojaniyat':'রোযা','m-hoj':'হজ, কুরবানি ও খাবার','m-nikah':'পরিবার','m-kosom':'কসম, লেনদেন ও সমাজ'};
